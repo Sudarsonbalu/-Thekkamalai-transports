@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-navy: #071A33;
+    --color-royal: #123E73;
+    --color-gold: #F5B400;
+    --color-gold-hover: #D99E00;
+    --color-bg-light: #F5F7FA;
+    --color-dark: #111827;
+  }
+
+  body {
+    font-family: 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Rajdhani', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+/* ===== Custom Scrollbar (Navy + Gold) ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #071A33;
+}
+::-webkit-scrollbar-thumb {
+  background: #F5B400;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D99E00;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #F5B400 #071A33;
+}
+
+/* ===== Selection Styling (already in HTML, reinforced) ===== */
+::selection {
+  background: #F5B400;
+  color: #071A33;
+}
+
+/* ===== Global Page Entrance Animation ===== */
+@keyframes pageFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageFadeIn 0.6s ease-out forwards;
+}
+
+/* ===== Scroll Reveal Animations ===== */
+@keyframes revealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes revealRight {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes revealScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-reveal-up {
+  animation: revealUp 0.7s ease-out forwards;
+}
+
+.animate-reveal-left {
+  animation: revealLeft 0.7s ease-out forwards;
+}
+
+.animate-reveal-right {
+  animation: revealRight 0.7s ease-out forwards;
+}
+
+.animate-reveal-scale {
+  animation: revealScale 0.6s ease-out forwards;
+}
+
+/* ===== Counter Animation ===== */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-count-in {
+  animation: countUp 0.5s ease-out forwards;
+}
+
+/* ===== Floating Particles ===== */
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translateY(-12px) translateX(4px) scale(1.1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-20px) translateX(-2px) scale(0.95);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translateY(-8px) translateX(6px) scale(1.05);
+    opacity: 0.5;
+  }
+}
+
+.animate-float-particle {
+  animation: floatParticle 6s ease-in-out infinite;
+}
+
+/* ===== Shimmer / Gold Sweep ===== */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 180, 0, 0.08) 25%,
+    rgba(245, 180, 0, 0.15) 50%,
+    rgba(245, 180, 0, 0.08) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: goldShimmer 4s ease-in-out infinite;
+}
+
+/* ===== Corner Accent (decorative card corner) ===== */
+.corner-accent {
+  position: relative;
+}
+.corner-accent::before,
+.corner-accent::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: #F5B400;
+  border-style: solid;
+  border-width: 0;
+  transition: border-width 0.3s ease;
+}
+.corner-accent::before {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.corner-accent::after {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+.corner-accent:hover::before,
+.corner-accent:hover::after {
+  border-width: 3px;
+}
+
+/* ===== Truck Route Divider (decorative SVG divider) ===== */
+.route-divider {
+  position: relative;
+  height: 60px;
+  overflow: hidden;
+}
+.route-divider svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+}
+
+/* ===== Pulse Ring Decoration ===== */
+@keyframes pulseRing {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.1;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 3s ease-in-out infinite;
+}
+
+/* ===== Existing Animations ===== */
+@keyframes roadMove {
+  0% {
+    stroke-dashoffset: 40;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animate-road-move {
+  animation: roadMove 2s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* ===== Reduced motion accessibility ===== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
